@@ -61,9 +61,9 @@
       "username": "Jorgesabrosa",
       "first_name": "Paulo Jorge Rocha Sabrosa",
       "last_name": "Sabrosa",
-      "message_count": 1,
+      "message_count": 2,
       "command_counts": {},
-      "last_seen": "2026-11-28T11:06:05"
+      "last_seen": "2026-11-28T20:14:54"
     },
     "889219283": {
       "username": "ptlegion",
@@ -154,6 +154,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-11-28T19:42:42"
+    },
+    "8075662287": {
+      "username": "Emejey",
+      "first_name": "MJGS",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-11-28T20:09:03"
     }
   },
   "last_boot": "2026-11-28T15:10:19"
