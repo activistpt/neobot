@@ -4889,6 +4889,7 @@ _STATS_REFRESH = 900  # segundos entre gravações (entre elas, o estado está e
 _stats_state: dict | None = None
 _stats_sha: str | None = None
 _stats_dirty = False
+_stats_branch_ok = False
 _stats_lock = asyncio.Lock()
 
 
@@ -4902,6 +4903,16 @@ def _stats_token() -> str:
 
 def _stats_repo_enabled() -> bool:
     return bool(os.environ.get("GITHUB_REPOSITORY", "").strip() and _stats_token())
+
+
+def _stats_branch() -> str:
+    """Ramo onde vive o estado — fora do main, para o bot nunca mexer no código."""
+    return (os.environ.get("NEOBOT_STATE_BRANCH") or "stats").strip() or "stats"
+
+
+def _stats_base_branch() -> str:
+    """Ramo de onde o ramo de estado é criado quando ainda não existe."""
+    return (os.environ.get("NEOBOT_STATE_BRANCH_FROM") or "main").strip() or "main"
 
 
 def _stats_url() -> str:
@@ -4962,7 +4973,9 @@ async def _stats_load() -> dict:
     if _stats_repo_enabled():
         try:
             async with httpx.AsyncClient(timeout=20) as client:
-                resp = await client.get(_stats_url(), headers=_stats_headers())
+                resp = await client.get(
+                    _stats_url(), headers=_stats_headers(), params={"ref": _stats_branch()}
+                )
             if resp.status_code == 200:
                 corpo = resp.json()
                 _stats_sha = corpo.get("sha")
@@ -4984,12 +4997,56 @@ async def _stats_load() -> dict:
         return _stats_empty()
 
 
+async def _stats_ensure_branch() -> bool:
+    """Garante que o ramo de estado existe (cria-o a partir do main, se preciso)."""
+    global _stats_branch_ok
+    ramo = _stats_branch()
+    if _stats_branch_ok or ramo == _stats_base_branch():
+        return True
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    api = f"https://api.github.com/repos/{repo}"
+    try:
+        async with httpx.AsyncClient(timeout=20) as client:
+            existe = await client.get(f"{api}/git/ref/heads/{ramo}", headers=_stats_headers())
+            if existe.status_code == 200:
+                _stats_branch_ok = True
+                return True
+            if existe.status_code != 404:
+                logger.warning("/stats: GitHub respondeu %s ao ver o ramo %s", existe.status_code, ramo)
+                return False
+            base = await client.get(f"{api}/git/ref/heads/{_stats_base_branch()}", headers=_stats_headers())
+            if base.status_code != 200:
+                logger.warning("/stats: não consegui ler o ramo %s", _stats_base_branch())
+                return False
+            sha = ((base.json() or {}).get("object") or {}).get("sha")
+            if not sha:
+                logger.warning("/stats: ramo %s sem sha", _stats_base_branch())
+                return False
+            criado = await client.post(
+                f"{api}/git/refs",
+                headers=_stats_headers(),
+                json={"ref": f"refs/heads/{ramo}", "sha": sha},
+            )
+        if criado.status_code in (201, 422):  # 422 = já existe entretanto
+            if criado.status_code == 201:
+                logger.info("/stats: ramo %s criado a partir de %s", ramo, _stats_base_branch())
+            _stats_branch_ok = True
+            return True
+        logger.warning("/stats: GitHub respondeu %s ao criar o ramo %s", criado.status_code, ramo)
+        return False
+    except Exception:
+        logger.warning("/stats: falha a preparar o ramo %s", ramo, exc_info=True)
+        return False
+
+
 async def _stats_refresh_sha() -> None:
     """Relê o sha do ficheiro remoto (preciso depois de 409/422)."""
     global _stats_sha
     try:
         async with httpx.AsyncClient(timeout=20) as client:
-            resp = await client.get(_stats_url(), headers=_stats_headers())
+            resp = await client.get(
+                _stats_url(), headers=_stats_headers(), params={"ref": _stats_branch()}
+            )
         if resp.status_code == 200:
             _stats_sha = resp.json().get("sha")
         elif resp.status_code == 404:
@@ -5002,12 +5059,14 @@ async def _stats_save(data: dict) -> None:
     """Grava no repositório (se configurado) e também no ficheiro local."""
     global _stats_sha
     conteudo = json.dumps(data, ensure_ascii=False, indent=2)
-    if _stats_repo_enabled():
+    if _stats_repo_enabled() and await _stats_ensure_branch():
+        if _stats_sha is None:  # primeiro save no ramo: precisa do sha, se o ficheiro já lá estiver
+            await _stats_refresh_sha()
         for tentativa in range(2):
             payload = {
                 "message": "stats: atualiza participacao do NEOBOT",
                 "content": base64.b64encode(conteudo.encode("utf-8")).decode("ascii"),
-                "branch": os.environ.get("GITHUB_REF_NAME", "main") or "main",
+                "branch": _stats_branch(),
             }
             if _stats_sha:
                 payload["sha"] = _stats_sha
@@ -5042,6 +5101,12 @@ async def _stats() -> dict:
     async with _stats_lock:
         if _stats_state is None:
             _stats_state = await _stats_load()
+            if _stats_repo_enabled():
+                # Grava logo no arranque: cria o ramo se não existir e deixa no log
+                # e no histórico do ramo a prova de que este runner consegue escrever.
+                _stats_state = _stats_normalize_and_sync(_stats_state)
+                _stats_state["last_boot"] = datetime.now().isoformat(timespec="seconds")
+                await _stats_save(_stats_state)
         return _stats_state
 
 
@@ -5174,9 +5239,30 @@ async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text("\n".join(linhas), parse_mode="Markdown")
 
 
+def _admins() -> set:
+    """IDs do Telegram autorizados a mexer nas estatísticas (NEOBOT_ADMIN_ID)."""
+    ids = set()
+    for parte in re.split(r"[,;\s]+", os.environ.get("NEOBOT_ADMIN_ID", "")):
+        parte = parte.strip()
+        if parte.lstrip("-").isdigit():
+            ids.add(int(parte))
+    return ids
+
+
+def _e_admin(user: object) -> bool:
+    """Sem NEOBOT_ADMIN_ID definido, o comando fica aberto (comportamento antigo)."""
+    ids = _admins()
+    return not ids or (user is not None and getattr(user, "id", None) in ids)
+
+
 async def cmd_resetstats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Zera os contadores e abre um novo período semanal."""
+    """Zera os contadores e abre um novo período semanal (só admins, se configurado)."""
     global _stats_dirty
+    if not _e_admin(update.effective_user):
+        await update.message.reply_text(
+            "🔒 Só o administrador do NEOBOT pode usar o `/resetstats`.", parse_mode="Markdown"
+        )
+        return
     data = await _stats()
     _stats_zero(data)
     _stats_dirty = False

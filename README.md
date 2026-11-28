@@ -77,7 +77,7 @@ Pesquisa na web, responde por voz, gera imagens, música e vídeo, serve IPTV, d
 | Comando | O que faz |
 |---|---|
 | `/stats` | Estatísticas de participação: mensagens e comandos por utilizador, top 10 mais ativos, top 5 comandos globais e data do próximo reset |
-| `/resetstats` | Zera os contadores e abre um novo período semanal |
+| `/resetstats` | Zera os contadores e abre um novo período semanal (restrito a `NEOBOT_ADMIN_ID`, quando definido) |
 
 Todas as mensagens são contadas (os bots não), assim como os comandos `/…` escritos por cada pessoa —
 inclusive na forma `/ask@NeoBot`. O período fecha sozinho 7 dias depois do último reset.
@@ -131,12 +131,16 @@ Sessões OpenCode e contadores de rate-limit vivem **em memória**: perdem-se em
 base de dados nem ficheiros persistentes.
 
 A exceção é o `/stats`: o runner é efémero, por isso a participação é guardada em
-`data/participation.json` **no próprio repositório**, através da API de conteúdos do GitHub
-(`GITHUB_TOKEN` com `contents: write`). O estado vive em memória e é gravado a cada 15 minutos quando há
-alterações, mais imediatamente no `/resetstats` — o que perde no máximo o último quarto de hora se o
-turno for cortado. Essas gravações são feitas pelo bot do GitHub Actions, que não dispara o workflow,
-logo não reiniciam o bot. A correr em casa (sem `GITHUB_REPOSITORY`/token) o mesmo ficheiro é usado
-localmente.
+`data/participation.json`, **no ramo `stats`** do repositório, através da API de conteúdos do GitHub
+(`GITHUB_TOKEN` com `contents: write`). Fica fora do `main` de propósito: as gravações periódicas do
+bot nunca colidem com pushes de código nem sujam o histórico. O ramo é criado automaticamente a partir
+do `main` na primeira gravação.
+
+O estado vive em memória e é gravado a cada 15 minutos quando há alterações, mais uma vez no arranque
+e imediatamente no `/resetstats` — o que perde no máximo o último quarto de hora se o turno for cortado.
+Cada gravação deixa `last_boot` no ficheiro, o que serve de prova de que o runner conseguiu escrever.
+Essas gravações são feitas pelo bot do GitHub Actions, que não dispara o workflow, logo não reiniciam o
+bot. A correr em casa (sem `GITHUB_REPOSITORY`/token) o mesmo ficheiro é usado localmente.
 
 ## Configuração
 
@@ -161,6 +165,9 @@ localmente.
 | `ASK_RATE_LIMIT` / `ASK_RATE_WINDOW` | opcional | Limite do `/ask` por janela em segundos (predefinição 5 / 60) |
 | `WHISPER_MODEL` | opcional | Modelo de transcrição (predefinição `whisper-large-v3-turbo`) |
 | `NEOBOT_STATE_TOKEN` | opcional | Token usado pelo `/stats` para gravar no repositório; por omissão usa o `GITHUB_TOKEN` do Actions |
+| `NEOBOT_STATE_BRANCH` | opcional | Ramo onde fica o estado do `/stats` (predefinição `stats`) |
+| `NEOBOT_STATE_BRANCH_FROM` | opcional | Ramo de onde o ramo de estado é criado (predefinição `main`) |
+| `NEOBOT_ADMIN_ID` | opcional | ID(s) do Telegram autorizados a usar o `/resetstats`, separados por vírgulas. Vazio = aberto a todos |
 | `GROQ_SYSTEM_PROMPT`, `GOOGLE_SYSTEM_PROMPT`, `NEWS_SYSTEM_PROMPT` | opcional | Override dos prompts de sistema |
 
 Os segredos do bot vivem em **Settings → Secrets and variables → Actions**: `NEOBOT_TOKEN`,
@@ -240,7 +247,7 @@ pelo Lyria/ACE-Step/YuE e o passo de diagnóstico imprime `AUDIOCRAFT_AUSENTE`.
 | `iptv.py` | Módulo IPTV — Rebel Pirate TV, SportOnline (25 canais) e TV Garden (por país) |
 | `rebel.m3u` | Playlist Rebel gerada (canais `.m3u8` + páginas `#WEB`) |
 | `webcams.json` | Catálogo de webcams por categoria |
-| `data/participation.json` | Estado do `/stats` (gerado em execução, versionado de propósito) |
+| `data/participation.json` | Estado do `/stats` — vive no ramo `stats`, não no `main` (ignorado no git local) |
 | `gerar_rebel_m3u.py` | Regenera `rebel.m3u` |
 | `gerar_webcams.py` | Regenera `webcams.json` |
 | `.github/workflows/neobot.yml` | Hospedagem 24/7 e handover |

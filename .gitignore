@@ -5,6 +5,8 @@ neobot.log
 watchdog.log
 watchdog_output.log
 __pycache__/
+# estado do /stats — vive no ramo "stats" do repositório, não no main
+data/participation.json
 *.pyc
 fs_*.html
 sf_*
