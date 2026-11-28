@@ -167,7 +167,7 @@ bot. A correr em casa (sem `GITHUB_REPOSITORY`/token) o mesmo ficheiro é usado 
 | `NEOBOT_STATE_TOKEN` | opcional | Token usado pelo `/stats` para gravar no repositório; por omissão usa o `GITHUB_TOKEN` do Actions |
 | `NEOBOT_STATE_BRANCH` | opcional | Ramo onde fica o estado do `/stats` (predefinição `stats`) |
 | `NEOBOT_STATE_BRANCH_FROM` | opcional | Ramo de onde o ramo de estado é criado (predefinição `main`) |
-| `NEOBOT_ADMIN_ID` | opcional | ID(s) do Telegram autorizados a usar o `/resetstats`, separados por vírgulas. Vazio = aberto a todos |
+| `NEOBOT_ADMIN_ID` | opcional | ID(s) do Telegram autorizados a usar o `/resetstats`, separados por vírgulas. Vazio = aberto a todos. No Actions: variável do repositório `NEOBOT_ADMIN_ID` (Settings → Secrets and variables → Actions → Variables) |
 | `GROQ_SYSTEM_PROMPT`, `GOOGLE_SYSTEM_PROMPT`, `NEWS_SYSTEM_PROMPT` | opcional | Override dos prompts de sistema |
 
 Os segredos do bot vivem em **Settings → Secrets and variables → Actions**: `NEOBOT_TOKEN`,

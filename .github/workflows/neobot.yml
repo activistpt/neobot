@@ -81,8 +81,10 @@ jobs:
       - name: A arrancar o NEOBOT 🤖
         env:
           GH_TOKEN: ${{ github.token }}
-          # /stats: persiste data/participation.json no repositório entre turnos
+          # /stats: persiste data/participation.json no ramo "stats" entre turnos
           GITHUB_TOKEN: ${{ github.token }}
+          # /resetstats: IDs autorizados (variável do repositório; vazio = aberto)
+          NEOBOT_ADMIN_ID: ${{ vars.NEOBOT_ADMIN_ID }}
           NEOBOT_TOKEN: ${{ secrets.NEOBOT_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}   # quota ZeroGPU do /music (ACE-Step)
