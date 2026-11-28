@@ -1,5 +1,14 @@
 {
   "last_reset": "2026-11-28",
-  "users": {},
+  "users": {
+    "5221915879": {
+      "username": "Paulo73FCP",
+      "first_name": "Paulo1973",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-11-28T09:09:04"
+    }
+  },
   "last_boot": "2026-11-28T09:09:02"
 }
