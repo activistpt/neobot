@@ -1,15 +1,4 @@
 {
   "last_reset": "2026-11-28",
-  "users": {
-    "1": {
-      "username": "teste",
-      "first_name": "Teste",
-      "last_name": "",
-      "message_count": 1,
-      "command_counts": {
-        "/ask": 1
-      },
-      "last_seen": "2026-11-28T08:40:00"
-    }
-  }
+  "users": {}
 }
