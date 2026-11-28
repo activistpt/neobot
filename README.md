@@ -77,10 +77,10 @@ Pesquisa na web, responde por voz, gera imagens, música e vídeo, serve IPTV, d
 | Comando | O que faz |
 |---|---|
 | `/stats` | Estatísticas de participação: mensagens e comandos por utilizador, top 10 mais ativos, top 5 comandos globais e data do próximo reset |
-| `/resetstats` | Zera os contadores e abre um novo período semanal (restrito a `NEOBOT_ADMIN_ID`, quando definido) |
+| `/resetstats` | Zera os contadores e abre um novo período — **reservado** aos IDs de `NEOBOT_ADMIN_ID` |
 
 Todas as mensagens são contadas (os bots não), assim como os comandos `/…` escritos por cada pessoa —
-inclusive na forma `/ask@NeoBot`. O período fecha sozinho 7 dias depois do último reset.
+inclusive na forma `/ask@NeoBot`. O período fecha sozinho **30 dias** depois do último reset.
 
 ### Em grupos
 
@@ -167,7 +167,7 @@ bot. A correr em casa (sem `GITHUB_REPOSITORY`/token) o mesmo ficheiro é usado 
 | `NEOBOT_STATE_TOKEN` | opcional | Token usado pelo `/stats` para gravar no repositório; por omissão usa o `GITHUB_TOKEN` do Actions |
 | `NEOBOT_STATE_BRANCH` | opcional | Ramo onde fica o estado do `/stats` (predefinição `stats`) |
 | `NEOBOT_STATE_BRANCH_FROM` | opcional | Ramo de onde o ramo de estado é criado (predefinição `main`) |
-| `NEOBOT_ADMIN_ID` | opcional | ID(s) do Telegram autorizados a usar o `/resetstats`, separados por vírgulas. Vazio = aberto a todos. No Actions: variável do repositório `NEOBOT_ADMIN_ID` (Settings → Secrets and variables → Actions → Variables) |
+| `NEOBOT_ADMIN_ID` | recomendada | ID(s) do Telegram autorizados a usar o `/resetstats`, separados por vírgulas. **Vazio = ninguém pode usar o comando.** No Actions: variável do repositório `NEOBOT_ADMIN_ID` (Settings → Secrets and variables → Actions → Variables) |
 | `GROQ_SYSTEM_PROMPT`, `GOOGLE_SYSTEM_PROMPT`, `NEWS_SYSTEM_PROMPT` | opcional | Override dos prompts de sistema |
 
 Os segredos do bot vivem em **Settings → Secrets and variables → Actions**: `NEOBOT_TOKEN`,

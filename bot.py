@@ -4885,6 +4885,7 @@ def _public_url() -> str:
 
 _STATS_PATH = "data/participation.json"
 _STATS_REFRESH = 900  # segundos entre gravações (entre elas, o estado está em memória)
+_STATS_PERIOD_DAYS = 30  # duração do período antes do reset automático
 
 _stats_state: dict | None = None
 _stats_sha: str | None = None
@@ -4933,7 +4934,7 @@ def _stats_empty() -> dict:
 
 
 def _stats_zero(data: dict) -> None:
-    """Zera os contadores e abre um novo período semanal (mantém as identidades)."""
+    """Zera os contadores e abre um novo período (mantém as identidades)."""
     for info in (data.get("users") or {}).values():
         info["message_count"] = 0
         info["command_counts"] = {}
@@ -4941,7 +4942,7 @@ def _stats_zero(data: dict) -> None:
 
 
 def _stats_normalize_and_sync(data: object) -> dict:
-    """Normaliza e, se o reset semanal disparou, marca o estado para gravar."""
+    """Normaliza e, se o reset do período disparou, marca o estado para gravar."""
     global _stats_dirty
     antes = data.get("last_reset") if isinstance(data, dict) else None
     data = _stats_normalize(data)
@@ -4951,7 +4952,7 @@ def _stats_normalize_and_sync(data: object) -> dict:
 
 
 def _stats_normalize(data: object) -> dict:
-    """Garante a estrutura mínima e aplica o reset semanal automático."""
+    """Garante a estrutura mínima e aplica o reset automático do período."""
     if not isinstance(data, dict):
         return _stats_empty()
     data.setdefault("last_reset", datetime.now().strftime("%Y-%m-%d"))
@@ -4962,7 +4963,7 @@ def _stats_normalize(data: object) -> dict:
     except ValueError:
         data["last_reset"] = datetime.now().strftime("%Y-%m-%d")
         return data
-    if datetime.now() - inicio >= timedelta(days=7):
+    if datetime.now() - inicio >= timedelta(days=_STATS_PERIOD_DAYS):
         _stats_zero(data)
     return data
 
@@ -5231,7 +5232,7 @@ async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     try:
         inicio = datetime.strptime(str(data.get("last_reset")), "%Y-%m-%d")
-        proximo = (inicio + timedelta(days=7)).strftime("%d/%m/%Y")
+        proximo = (inicio + timedelta(days=_STATS_PERIOD_DAYS)).strftime("%d/%m/%Y")
         linhas += ["", f"🔄 Próximo reset: {proximo}"]
     except ValueError:
         pass
@@ -5250,14 +5251,21 @@ def _admins() -> set:
 
 
 def _e_admin(user: object) -> bool:
-    """Sem NEOBOT_ADMIN_ID definido, o comando fica aberto (comportamento antigo)."""
+    """Reservado: sem NEOBOT_ADMIN_ID configurado, ninguém consegue usar o comando."""
     ids = _admins()
-    return not ids or (user is not None and getattr(user, "id", None) in ids)
+    return bool(ids) and user is not None and getattr(user, "id", None) in ids
 
 
 async def cmd_resetstats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Zera os contadores e abre um novo período semanal (só admins, se configurado)."""
+    """Zera os contadores e abre um novo período — só para os admins configurados."""
     global _stats_dirty
+    if not _admins():
+        await update.message.reply_text(
+            "🔒 O `/resetstats` está reservado e ainda sem administrador configurado "
+            "(variável `NEOBOT_ADMIN_ID`).",
+            parse_mode="Markdown",
+        )
+        return
     if not _e_admin(update.effective_user):
         await update.message.reply_text(
             "🔒 Só o administrador do NEOBOT pode usar o `/resetstats`.", parse_mode="Markdown"
@@ -5268,8 +5276,8 @@ async def cmd_resetstats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     _stats_dirty = False
     await _stats_save(data)
     await update.message.reply_text(
-        "✅ Estatísticas resetadas para um novo período semanal!\n"
-        "📅 Próximo reset automático daqui a 7 dias.",
+        "✅ Estatísticas resetadas para um novo período!\n"
+        f"📅 Próximo reset automático daqui a {_STATS_PERIOD_DAYS} dias.",
         parse_mode="Markdown",
     )
 
