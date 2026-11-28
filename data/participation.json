@@ -21,9 +21,9 @@
       "username": "",
       "first_name": "Telegram",
       "last_name": "",
-      "message_count": 2,
+      "message_count": 4,
       "command_counts": {},
-      "last_seen": "2026-11-28T09:32:20"
+      "last_seen": "2026-11-28T09:44:51"
     },
     "982420525": {
       "username": "Superbock4ever",
@@ -32,6 +32,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-11-28T09:32:02"
+    },
+    "1070151795": {
+      "username": "Paulosilva1981",
+      "first_name": "Paulo",
+      "last_name": "Silva",
+      "message_count": 2,
+      "command_counts": {},
+      "last_seen": "2026-11-28T09:45:53"
     }
   },
   "last_boot": "2026-11-28T09:43:21"
