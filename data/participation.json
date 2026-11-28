@@ -151,9 +151,9 @@
       "username": "Isa_M_a_r",
       "first_name": "IsaMar",
       "last_name": "",
-      "message_count": 5,
+      "message_count": 6,
       "command_counts": {},
-      "last_seen": "2026-11-28T21:37:20"
+      "last_seen": "2026-11-28T21:37:46"
     },
     "8075662287": {
       "username": "Emejey",
@@ -162,6 +162,14 @@
       "message_count": 4,
       "command_counts": {},
       "last_seen": "2026-11-28T20:25:26"
+    },
+    "5527857451": {
+      "username": "Frankestein74",
+      "first_name": "Frankestein74",
+      "last_name": "74",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-11-28T21:47:22"
     }
   },
   "last_boot": "2026-11-28T20:23:44"
