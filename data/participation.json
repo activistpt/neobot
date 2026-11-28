@@ -74,6 +74,14 @@
         "/stats": 2
       },
       "last_seen": "2026-11-28T11:30:10"
+    },
+    "752172344": {
+      "username": "zeantoni",
+      "first_name": "Ze Antonio",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-11-28T11:50:20"
     }
   },
   "last_boot": "2026-11-28T09:43:21"
