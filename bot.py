@@ -5,6 +5,7 @@ Comandos: /start, /ajuda, /piada, /ask, /google, /news e muitos mais (ver /ajuda
 
 import asyncio
 import atexit
+import base64
 import html
 import io
 import json
@@ -19,7 +20,7 @@ import threading
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import httpx
 
@@ -4871,6 +4872,304 @@ def _public_url() -> str:
     return u.rstrip("/")
 
 
+# ============================================================
+# 📊 /stats — participação e estatísticas
+#
+# O runner do GitHub Actions é efémero (checkout novo a cada turno de 6h), pelo
+# que um ficheiro local desapareceria ao fim de cada turno. O estado vive em
+# memória e é gravado em data/participation.json via API de conteúdos do GitHub
+# (GITHUB_TOKEN + contents: write), o que o faz sobreviver aos turnos. Sem
+# GITHUB_REPOSITORY/token — por exemplo a correr em casa — usa o ficheiro local.
+# ============================================================
+
+_STATS_PATH = "data/participation.json"
+_STATS_REFRESH = 900  # segundos entre gravações (entre elas, o estado está em memória)
+
+_stats_state: dict | None = None
+_stats_sha: str | None = None
+_stats_dirty = False
+_stats_lock = asyncio.Lock()
+
+
+def _stats_local_path() -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), _STATS_PATH)
+
+
+def _stats_token() -> str:
+    return (os.environ.get("NEOBOT_STATE_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+
+
+def _stats_repo_enabled() -> bool:
+    return bool(os.environ.get("GITHUB_REPOSITORY", "").strip() and _stats_token())
+
+
+def _stats_url() -> str:
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    return f"https://api.github.com/repos/{repo}/contents/{_STATS_PATH}"
+
+
+def _stats_headers() -> dict:
+    return {
+        "Authorization": f"Bearer {_stats_token()}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+
+def _stats_empty() -> dict:
+    return {"last_reset": datetime.now().strftime("%Y-%m-%d"), "users": {}}
+
+
+def _stats_zero(data: dict) -> None:
+    """Zera os contadores e abre um novo período semanal (mantém as identidades)."""
+    for info in (data.get("users") or {}).values():
+        info["message_count"] = 0
+        info["command_counts"] = {}
+    data["last_reset"] = datetime.now().strftime("%Y-%m-%d")
+
+
+def _stats_normalize_and_sync(data: object) -> dict:
+    """Normaliza e, se o reset semanal disparou, marca o estado para gravar."""
+    global _stats_dirty
+    antes = data.get("last_reset") if isinstance(data, dict) else None
+    data = _stats_normalize(data)
+    if data.get("last_reset") != antes:
+        _stats_dirty = True
+    return data
+
+
+def _stats_normalize(data: object) -> dict:
+    """Garante a estrutura mínima e aplica o reset semanal automático."""
+    if not isinstance(data, dict):
+        return _stats_empty()
+    data.setdefault("last_reset", datetime.now().strftime("%Y-%m-%d"))
+    if not isinstance(data.get("users"), dict):
+        data["users"] = {}
+    try:
+        inicio = datetime.strptime(str(data["last_reset"]), "%Y-%m-%d")
+    except ValueError:
+        data["last_reset"] = datetime.now().strftime("%Y-%m-%d")
+        return data
+    if datetime.now() - inicio >= timedelta(days=7):
+        _stats_zero(data)
+    return data
+
+
+async def _stats_load() -> dict:
+    """Repositório → ficheiro local → estado vazio."""
+    global _stats_sha
+    if _stats_repo_enabled():
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                resp = await client.get(_stats_url(), headers=_stats_headers())
+            if resp.status_code == 200:
+                corpo = resp.json()
+                _stats_sha = corpo.get("sha")
+                bruto = base64.b64decode(corpo.get("content") or "").decode("utf-8")
+                return _stats_normalize_and_sync(json.loads(bruto))
+            if resp.status_code == 404:
+                _stats_sha = None
+                logger.info("/stats: sem estado no repositório, a começar do zero")
+                return _stats_empty()
+            logger.warning("/stats: GitHub respondeu %s ao ler e não há ficheiro local a usar", resp.status_code)
+            return _stats_empty()
+        except Exception:
+            logger.warning("/stats: falha a ler o estado remoto", exc_info=True)
+            return _stats_empty()
+    try:
+        with open(_stats_local_path(), encoding="utf-8") as fh:
+            return _stats_normalize_and_sync(json.load(fh))
+    except (OSError, json.JSONDecodeError):
+        return _stats_empty()
+
+
+async def _stats_save(data: dict) -> None:
+    """Grava no repositório (se configurado) e também no ficheiro local local."""
+    global _stats_sha
+    conteudo = json.dumps(data, ensure_ascii=False, indent=2)
+    if _stats_repo_enabled():
+        payload = {
+            "message": "stats: atualiza participacao do NEOBOT",
+            "content": base64.b64encode(conteudo.encode("utf-8")).decode("ascii"),
+            "branch": os.environ.get("GITHUB_REF_NAME", "main") or "main",
+        }
+        if _stats_sha:
+            payload["sha"] = _stats_sha
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                resp = await client.put(_stats_url(), headers=_stats_headers(), json=payload)
+            if resp.status_code in (200, 201):
+                _stats_sha = (resp.json().get("content") or {}).get("sha") or _stats_sha
+                logger.info("/stats: estado gravado no repositório")
+                return
+            if resp.status_code == 409:  # outra escrita entretanto: relê no próximo ciclo
+                _stats_sha = None
+                logger.warning("/stats: sha desatualizado, a recarregar no próximo ciclo")
+                return
+            logger.warning("/stats: GitHub respondeu %s ao gravar", resp.status_code)
+        except Exception:
+            logger.warning("/stats: falha a gravar no repositório", exc_info=True)
+    try:
+        caminho = _stats_local_path()
+        os.makedirs(os.path.dirname(caminho), exist_ok=True)
+        with open(caminho, "w", encoding="utf-8") as fh:
+            fh.write(conteudo)
+    except OSError:
+        logger.warning("/stats: falha a gravar o ficheiro local", exc_info=True)
+
+
+async def _stats() -> dict:
+    """Estado em memória, carregado uma única vez por processo."""
+    global _stats_state
+    async with _stats_lock:
+        if _stats_state is None:
+            _stats_state = await _stats_load()
+        return _stats_state
+
+
+async def _stats_flush_loop() -> None:
+    """Persiste o estado periodicamente enquanto houver alterações."""
+    global _stats_dirty
+    while True:
+        await asyncio.sleep(_STATS_REFRESH)
+        if not _stats_dirty or _stats_state is None:
+            continue
+        _stats_dirty = False
+        try:
+            await _stats_save(_stats_state)
+        except Exception:  # o rastreio nunca pode matar o bot
+            logger.warning("/stats: falha ao persistir", exc_info=True)
+
+
+async def rastrear_participacao(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Conta uma mensagem (e o comando, se for o caso) por utilizador."""
+    global _stats_dirty
+    msg = update.effective_message
+    user = update.effective_user
+    if msg is None or user is None or user.is_bot:
+        return
+    try:
+        data = await _stats()
+        user_id = str(user.id)
+        info = data["users"].setdefault(
+            user_id,
+            {
+                "username": "",
+                "first_name": "Anónimo",
+                "last_name": "",
+                "message_count": 0,
+                "command_counts": {},
+                "last_seen": None,
+            },
+        )
+        # Os nomes mudam; mantém sempre a versão mais recente.
+        info["username"] = user.username or info.get("username") or ""
+        info["first_name"] = user.first_name or info.get("first_name") or "Anónimo"
+        info["last_name"] = user.last_name or ""
+        info["message_count"] = int(info.get("message_count") or 0) + 1
+        info["last_seen"] = datetime.now().isoformat(timespec="seconds")
+
+        texto = msg.text or ""
+        if texto.startswith("/"):
+            # /ask@NeoBot -> /ask
+            comando = texto.split()[0].split("@")[0].lower()
+            contagens = info.setdefault("command_counts", {})
+            contagens[comando] = int(contagens.get(comando) or 0) + 1
+
+        _stats_dirty = True
+    except Exception:  # nunca atrapalha a conversa
+        logger.warning("/stats: falha a registar a mensagem", exc_info=True)
+
+
+def _plural(n: int, singular: str, plural: str) -> str:
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def _md_escape(texto: str) -> str:
+    """Escapa o Markdown legado do Telegram (nomes podem ter _ * ` [ ])."""
+    return re.sub(r"([_*`\[\]])", r"\\\1", texto or "")
+
+
+def _stats_nome(info: dict) -> str:
+    username = (info.get("username") or "").strip()
+    if username:
+        return f"@{username}"
+    nome = " ".join(p for p in [info.get("first_name") or "", info.get("last_name") or ""] if p).strip()
+    return nome or "Anónimo"
+
+
+async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Mostra as estatísticas de participação registadas pelo NEOBOT."""
+    data = await _stats()
+    utilizadores = sorted(
+        (data.get("users") or {}).items(),
+        key=lambda kv: int(kv[1].get("message_count") or 0),
+        reverse=True,
+    )
+    total_mensagens = sum(int(info.get("message_count") or 0) for _, info in utilizadores)
+    total_comandos = sum(
+        sum(int(v or 0) for v in (info.get("command_counts") or {}).values())
+        for _, info in utilizadores
+    )
+
+    linhas = [
+        "📊 *ESTATÍSTICAS DO GRUPO — NEOBOT*",
+        "",
+        f"🗓️ Período: desde {_md_escape(str(data.get('last_reset')))}",
+        f"📝 Total de mensagens processadas: {total_mensagens}",
+        f"💬 Total de comandos NEOBOT: {total_comandos}",
+        "",
+        "🏆 *Top 10 utilizadores mais ativos*",
+        "",
+    ]
+    ativos = [(u, i) for u, i in utilizadores if int(i.get("message_count") or 0) > 0][:10]
+    if not ativos:
+        linhas.append("_Ainda não há mensagens registadas._")
+    for posicao, (_, info) in enumerate(ativos, 1):
+        mensagens = int(info.get("message_count") or 0)
+        comandos = sum(int(v or 0) for v in (info.get("command_counts") or {}).values())
+        linhas.append(
+            f"{posicao}. *{_md_escape(_stats_nome(info))}* — "
+            f"{_plural(mensagens, 'mensagem', 'mensagens')}, "
+            f"{_plural(comandos, 'comando NEOBOT', 'comandos NEOBOT')}"
+        )
+
+    globais: dict[str, int] = {}
+    for _, info in utilizadores:
+        for comando, contagem in (info.get("command_counts") or {}).items():
+            globais[comando] = globais.get(comando, 0) + int(contagem or 0)
+    top_globais = sorted(globais.items(), key=lambda kv: kv[1], reverse=True)[:5]
+
+    linhas += ["", "💡 *Top 5 comandos NEOBOT globais*", ""]
+    if not top_globais:
+        linhas.append("_Sem comandos contados ainda._")
+    for posicao, (comando, contagem) in enumerate(top_globais, 1):
+        linhas.append(f"{posicao}. *{_md_escape(comando)}* — {_plural(contagem, 'uso', 'usos')}")
+
+    try:
+        inicio = datetime.strptime(str(data.get("last_reset")), "%Y-%m-%d")
+        proximo = (inicio + timedelta(days=7)).strftime("%d/%m/%Y")
+        linhas += ["", f"🔄 Próximo reset: {proximo}"]
+    except ValueError:
+        pass
+
+    await update.message.reply_text("\n".join(linhas), parse_mode="Markdown")
+
+
+async def cmd_resetstats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Zera os contadores e abre um novo período semanal."""
+    global _stats_dirty
+    data = await _stats()
+    _stats_zero(data)
+    _stats_dirty = False
+    await _stats_save(data)
+    await update.message.reply_text(
+        "✅ Estatísticas resetadas para um novo período semanal!\n"
+        "📅 Próximo reset automático daqui a 7 dias.",
+        parse_mode="Markdown",
+    )
+
+
 async def _post_init(app: Application) -> None:
     """Regista o menu de comandos no Telegram e lança o keepalive."""
     try:
@@ -4898,11 +5197,13 @@ async def _post_init(app: Application) -> None:
                 BotCommand("audio", "Pergunta e ouve a resposta 🎙"),
                 BotCommand("hora", "Que horas são"),
                 BotCommand("opencode", "OpenCode: tarefa de código 🤖"),
+                BotCommand("stats", "Estatísticas de participação 📊"),
             ]
         )
     except Exception:
         logger.warning("Não consegui registar o menu de comandos", exc_info=True)
     app.create_task(_keepalive_loop(app))
+    app.create_task(_stats_flush_loop())
 
 
 def main() -> None:
@@ -4978,6 +5279,12 @@ def main() -> None:
     app.add_handler(CommandHandler("oci", cmd_opencode_iniciar))
     app.add_handler(CommandHandler("occ", cmd_opencode_continuar))
     app.add_handler(CommandHandler("ocs", cmd_opencode_status))
+
+    # /stats e /resetstats — participação contada no grupo -1, antes de tudo e
+    # sem prender a mensagem (os handlers do grupo 0 continuam a correr).
+    app.add_handler(CommandHandler("stats", cmd_stats))
+    app.add_handler(CommandHandler("resetstats", cmd_resetstats))
+    app.add_handler(MessageHandler(filters.UpdateType.MESSAGE, rastrear_participacao), group=-1)
 
     # Responde quando alguém escreve 'neobot' numa mensagem de grupo (sem slash)
     app.add_handler(MessageHandler(filters.ChatType.GROUPS & filters.TEXT & ~filters.COMMAND, neobot_mention))

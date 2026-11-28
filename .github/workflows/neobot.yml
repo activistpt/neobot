@@ -19,9 +19,10 @@ on:
     - cron: "25 */6 * * *"
 
 # Necessário para o handover: disparar a execução seguinte com o GITHUB_TOKEN
-# (workflow_dispatch é a exceção documentada). contents: read é para o checkout.
+# (workflow_dispatch é a exceção documentada) e para o /stats gravar
+# data/participation.json via API de conteúdos (o runner é efémero).
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 concurrency:
@@ -80,6 +81,8 @@ jobs:
       - name: A arrancar o NEOBOT 🤖
         env:
           GH_TOKEN: ${{ github.token }}
+          # /stats: persiste data/participation.json no repositório entre turnos
+          GITHUB_TOKEN: ${{ github.token }}
           NEOBOT_TOKEN: ${{ secrets.NEOBOT_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}   # quota ZeroGPU do /music (ACE-Step)
