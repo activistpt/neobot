@@ -231,6 +231,7 @@ def teclado_menu():
         "▪️ /video — gera vídeo a partir de texto ou anima uma imagem 🎬 (ex: `/video um dragão a voar`)\n"
         "▪️ /opencode — executa uma tarefa de código via OpenCode local 🤖 (ex: `/opencode lista os ficheiros`)\n"
         "▪️ `/opencode_status` — estado da sessão OpenCode interativa\n"
+        "▪️ /stats — estatísticas de participação 📊\n"
         "▪️ /ajuda — mostra esta mensagem\n\n"
         "Escolhe um botão abaixo ou escreve um comando! 👇"
     )
@@ -4983,32 +4984,49 @@ async def _stats_load() -> dict:
         return _stats_empty()
 
 
+async def _stats_refresh_sha() -> None:
+    """Relê o sha do ficheiro remoto (preciso depois de 409/422)."""
+    global _stats_sha
+    try:
+        async with httpx.AsyncClient(timeout=20) as client:
+            resp = await client.get(_stats_url(), headers=_stats_headers())
+        if resp.status_code == 200:
+            _stats_sha = resp.json().get("sha")
+        elif resp.status_code == 404:
+            _stats_sha = None
+    except Exception:
+        logger.warning("/stats: falha a reler o sha do ficheiro", exc_info=True)
+
+
 async def _stats_save(data: dict) -> None:
-    """Grava no repositório (se configurado) e também no ficheiro local local."""
+    """Grava no repositório (se configurado) e também no ficheiro local."""
     global _stats_sha
     conteudo = json.dumps(data, ensure_ascii=False, indent=2)
     if _stats_repo_enabled():
-        payload = {
-            "message": "stats: atualiza participacao do NEOBOT",
-            "content": base64.b64encode(conteudo.encode("utf-8")).decode("ascii"),
-            "branch": os.environ.get("GITHUB_REF_NAME", "main") or "main",
-        }
-        if _stats_sha:
-            payload["sha"] = _stats_sha
-        try:
-            async with httpx.AsyncClient(timeout=20) as client:
-                resp = await client.put(_stats_url(), headers=_stats_headers(), json=payload)
+        for tentativa in range(2):
+            payload = {
+                "message": "stats: atualiza participacao do NEOBOT",
+                "content": base64.b64encode(conteudo.encode("utf-8")).decode("ascii"),
+                "branch": os.environ.get("GITHUB_REF_NAME", "main") or "main",
+            }
+            if _stats_sha:
+                payload["sha"] = _stats_sha
+            try:
+                async with httpx.AsyncClient(timeout=20) as client:
+                    resp = await client.put(_stats_url(), headers=_stats_headers(), json=payload)
+            except Exception:
+                logger.warning("/stats: falha a gravar no repositório", exc_info=True)
+                break
             if resp.status_code in (200, 201):
                 _stats_sha = (resp.json().get("content") or {}).get("sha") or _stats_sha
                 logger.info("/stats: estado gravado no repositório")
                 return
-            if resp.status_code == 409:  # outra escrita entretanto: relê no próximo ciclo
-                _stats_sha = None
-                logger.warning("/stats: sha desatualizado, a recarregar no próximo ciclo")
-                return
+            if resp.status_code in (409, 422) and tentativa == 0:
+                # sha em falta (422) ou desatualizado (409): relê e repete uma vez
+                await _stats_refresh_sha()
+                continue
             logger.warning("/stats: GitHub respondeu %s ao gravar", resp.status_code)
-        except Exception:
-            logger.warning("/stats: falha a gravar no repositório", exc_info=True)
+            break
     try:
         caminho = _stats_local_path()
         os.makedirs(os.path.dirname(caminho), exist_ok=True)
