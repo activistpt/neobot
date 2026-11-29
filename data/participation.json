@@ -69,11 +69,11 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 21,
+      "message_count": 22,
       "command_counts": {
-        "/stats": 5
+        "/stats": 6
       },
-      "last_seen": "2026-11-29T12:46:15"
+      "last_seen": "2026-11-29T14:17:18"
     },
     "752172344": {
       "username": "zeantoni",
@@ -210,6 +210,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-11-29T10:51:23"
+    },
+    "936842371": {
+      "username": "bsa1203",
+      "first_name": "Football BOR",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-11-29T14:12:58"
     }
   },
   "last_boot": "2026-11-29T13:44:01"
