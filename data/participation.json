@@ -145,9 +145,9 @@
       "username": "Anonymous_Green_Hat",
       "first_name": "4̵N̵0̵N̵Y̵M̵0̵U̵5̵",
       "last_name": "",
-      "message_count": 16,
+      "message_count": 20,
       "command_counts": {},
-      "last_seen": "2026-12-01T22:00:11"
+      "last_seen": "2026-12-01T22:09:00"
     },
     "8368295508": {
       "username": "Isa_M_a_r",
@@ -348,6 +348,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-01T17:44:19"
+    },
+    "1888711957": {
+      "username": "jfrusso",
+      "first_name": "Jose",
+      "last_name": "Ferreira",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-01T22:04:06"
     }
   },
   "last_boot": "2026-12-01T19:05:19"
