@@ -153,9 +153,11 @@
       "username": "Isa_M_a_r",
       "first_name": "IsaMar",
       "last_name": "",
-      "message_count": 67,
-      "command_counts": {},
-      "last_seen": "2026-12-03T16:37:44"
+      "message_count": 79,
+      "command_counts": {
+        "/checker": 4
+      },
+      "last_seen": "2026-12-03T23:01:59"
     },
     "8075662287": {
       "username": "Emejey",
