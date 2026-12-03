@@ -71,11 +71,11 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 300,
+      "message_count": 301,
       "command_counts": {
         "/stats": 10
       },
-      "last_seen": "2026-12-03T10:02:17"
+      "last_seen": "2026-12-03T17:55:17"
     },
     "752172344": {
       "username": "zeantoni",
@@ -145,9 +145,9 @@
       "username": "Anonymous_Green_Hat",
       "first_name": "4̵N̵0̵N̵Y̵M̵0̵U̵5̵",
       "last_name": "",
-      "message_count": 25,
+      "message_count": 26,
       "command_counts": {},
-      "last_seen": "2026-12-03T15:23:46"
+      "last_seen": "2026-12-03T17:56:41"
     },
     "8368295508": {
       "username": "Isa_M_a_r",
@@ -161,9 +161,9 @@
       "username": "Emejey",
       "first_name": "MJGS",
       "last_name": "",
-      "message_count": 10,
+      "message_count": 11,
       "command_counts": {},
-      "last_seen": "2026-12-02T12:14:19"
+      "last_seen": "2026-12-03T17:52:15"
     },
     "5527857451": {
       "username": "Frankestein74",
@@ -388,6 +388,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-02T23:19:24"
+    },
+    "702947821": {
+      "username": "ric81811",
+      "first_name": "Ricardo Apps /sites/Vod Automatico https://pedemais.life/ricdtv-",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-03T17:46:18"
     }
   },
   "last_boot": "2026-12-03T13:44:01"
