@@ -154,11 +154,11 @@
       "username": "Isa_M_a_r",
       "first_name": "IsaMar",
       "last_name": "",
-      "message_count": 91,
+      "message_count": 92,
       "command_counts": {
         "/checker": 4
       },
-      "last_seen": "2026-12-07T01:16:13"
+      "last_seen": "2026-12-07T18:00:45"
     },
     "8075662287": {
       "username": "Emejey",
@@ -463,6 +463,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-07T17:18:38"
+    },
+    "8664872220": {
+      "username": "",
+      "first_name": "VICTOR",
+      "last_name": "Jesus",
+      "message_count": 2,
+      "command_counts": {},
+      "last_seen": "2026-12-07T18:13:16"
     }
   },
   "last_boot": "2026-12-07T14:05:58"
