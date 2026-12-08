@@ -106,9 +106,9 @@
       "username": "esc4you",
       "first_name": "Fernandes",
       "last_name": "A.r",
-      "message_count": 56,
+      "message_count": 57,
       "command_counts": {},
-      "last_seen": "2026-12-08T08:24:58"
+      "last_seen": "2026-12-08T13:44:01"
     },
     "1212713579": {
       "username": "Snakeon",
@@ -154,11 +154,11 @@
       "username": "Isa_M_a_r",
       "first_name": "IsaMar",
       "last_name": "",
-      "message_count": 96,
+      "message_count": 97,
       "command_counts": {
         "/checker": 4
       },
-      "last_seen": "2026-12-08T02:21:49"
+      "last_seen": "2026-12-08T13:38:43"
     },
     "8075662287": {
       "username": "Emejey",
@@ -471,6 +471,14 @@
       "message_count": 2,
       "command_counts": {},
       "last_seen": "2026-12-07T18:13:16"
+    },
+    "966455349": {
+      "username": "cristiano_moreira87",
+      "first_name": "匚尺丨丂•モレイラ",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-08T13:34:01"
     }
   },
   "last_boot": "2026-12-08T13:33:59"
