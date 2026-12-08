@@ -90,9 +90,9 @@
       "username": "aguiafog",
       "first_name": "Antonio",
       "last_name": "barros",
-      "message_count": 2,
+      "message_count": 3,
       "command_counts": {},
-      "last_seen": "2026-12-01T13:31:26"
+      "last_seen": "2026-12-08T17:01:31"
     },
     "5465004141": {
       "username": "Ruialvim06",
@@ -212,9 +212,11 @@
       "username": "CR1963",
       "first_name": "@CR1963",
       "last_name": "CR",
-      "message_count": 5,
-      "command_counts": {},
-      "last_seen": "2026-12-07T13:18:05"
+      "message_count": 7,
+      "command_counts": {
+        "/player_api": 2
+      },
+      "last_seen": "2026-12-08T16:58:10"
     },
     "936842371": {
       "username": "bsa1203",
