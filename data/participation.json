@@ -509,6 +509,16 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-09T23:10:00"
+    },
+    "1015540407": {
+      "username": "FabioTeixeira75",
+      "first_name": "Fabio",
+      "last_name": "Teixeira",
+      "message_count": 1,
+      "command_counts": {
+        "/player_api": 1
+      },
+      "last_seen": "2026-12-10T09:09:57"
     }
   },
   "last_boot": "2026-12-10T09:09:55"
