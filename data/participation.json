@@ -146,9 +146,9 @@
       "username": "Anonymous_Green_Hat",
       "first_name": "4̵N̵0̵N̵Y̵M̵0̵U̵5̵",
       "last_name": "",
-      "message_count": 39,
+      "message_count": 42,
       "command_counts": {},
-      "last_seen": "2026-12-11T14:56:50"
+      "last_seen": "2026-12-11T15:58:32"
     },
     "8368295508": {
       "username": "Isa_M_a_r",
@@ -535,6 +535,16 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-11T12:28:04"
+    },
+    "8144609496": {
+      "username": "",
+      "first_name": "Hugo",
+      "last_name": "Marques",
+      "message_count": 2,
+      "command_counts": {
+        "/webcams": 2
+      },
+      "last_seen": "2026-12-11T16:01:49"
     }
   },
   "last_boot": "2026-12-11T15:55:39"
