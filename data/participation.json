@@ -71,12 +71,12 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 466,
+      "message_count": 467,
       "command_counts": {
         "/stats": 13,
         "/checker": 1
       },
-      "last_seen": "2026-12-11T20:17:40"
+      "last_seen": "2026-12-11T20:39:42"
     },
     "752172344": {
       "username": "zeantoni",
@@ -545,6 +545,14 @@
         "/webcams": 2
       },
       "last_seen": "2026-12-11T16:01:49"
+    },
+    "944699424": {
+      "username": "Vitelao",
+      "first_name": "Ricardo",
+      "last_name": "Ferreira",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-11T20:35:59"
     }
   },
   "last_boot": "2026-12-11T15:55:39"
