@@ -561,6 +561,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-11T21:44:24"
+    },
+    "8929056504": {
+      "username": "",
+      "first_name": "João",
+      "last_name": "Silva",
+      "message_count": 3,
+      "command_counts": {},
+      "last_seen": "2026-12-12T00:20:16"
     }
   },
   "last_boot": "2026-12-11T20:55:54"
