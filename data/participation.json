@@ -154,19 +154,20 @@
       "username": "Isa_M_a_r",
       "first_name": "IsaMar",
       "last_name": "",
-      "message_count": 139,
+      "message_count": 140,
       "command_counts": {
-        "/checker": 4
+        "/checker": 4,
+        "/storage/emulated/0/android/data/org.telegram.plus/files/telegram/telegram": 1
       },
-      "last_seen": "2026-12-13T21:17:48"
+      "last_seen": "2026-12-13T21:18:37"
     },
     "8075662287": {
       "username": "Emejey",
       "first_name": "MJGS",
       "last_name": "",
-      "message_count": 41,
+      "message_count": 43,
       "command_counts": {},
-      "last_seen": "2026-12-12T23:22:47"
+      "last_seen": "2026-12-13T21:19:03"
     },
     "5527857451": {
       "username": "Frankestein74",
