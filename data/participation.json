@@ -71,12 +71,12 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 510,
+      "message_count": 511,
       "command_counts": {
         "/stats": 13,
         "/checker": 1
       },
-      "last_seen": "2026-12-12T23:36:23"
+      "last_seen": "2026-12-13T06:34:00"
     },
     "752172344": {
       "username": "zeantoni",
@@ -569,6 +569,14 @@
       "message_count": 3,
       "command_counts": {},
       "last_seen": "2026-12-12T00:20:16"
+    },
+    "259928828": {
+      "username": "InfernoBoss35",
+      "first_name": "𝕴𝖓𝖋𝖊𝖗𝖓𝖔",
+      "last_name": "𝕭𝕺𝕾𝕾",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-13T06:42:28"
     }
   },
   "last_boot": "2026-12-13T06:33:59"
