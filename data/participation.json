@@ -21,9 +21,9 @@
       "username": "",
       "first_name": "Telegram",
       "last_name": "",
-      "message_count": 348,
+      "message_count": 349,
       "command_counts": {},
-      "last_seen": "2026-12-18T12:37:45"
+      "last_seen": "2026-12-18T20:27:55"
     },
     "982420525": {
       "username": "Superbock4ever",
@@ -71,12 +71,12 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 647,
+      "message_count": 648,
       "command_counts": {
         "/stats": 14,
         "/checker": 1
       },
-      "last_seen": "2026-12-18T12:38:15"
+      "last_seen": "2026-12-18T20:28:08"
     },
     "752172344": {
       "username": "zeantoni",
@@ -658,6 +658,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-18T14:59:59"
+    },
+    "8652421839": {
+      "username": "FernandoAlm3ida",
+      "first_name": "Fernando",
+      "last_name": "Almeida",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-18T20:28:03"
     }
   },
   "last_boot": "2026-12-18T18:44:03"
