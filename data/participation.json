@@ -106,9 +106,9 @@
       "username": "esc4you",
       "first_name": "Fernandes",
       "last_name": "A.r",
-      "message_count": 127,
+      "message_count": 128,
       "command_counts": {},
-      "last_seen": "2026-12-20T08:24:58"
+      "last_seen": "2026-12-20T13:44:01"
     },
     "1212713579": {
       "username": "Snakeon",
@@ -732,6 +732,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-20T09:04:04"
+    },
+    "752649976": {
+      "username": "By_black_eagle",
+      "first_name": "Black Eagle",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-20T13:42:24"
     }
   },
   "last_boot": "2026-12-20T12:58:38"
