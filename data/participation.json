@@ -71,12 +71,13 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 744,
+      "message_count": 748,
       "command_counts": {
         "/stats": 14,
-        "/checker": 1
+        "/checker": 1,
+        "/webcams": 1
       },
-      "last_seen": "2026-12-23T12:18:26"
+      "last_seen": "2026-12-23T12:27:09"
     },
     "752172344": {
       "username": "zeantoni",
