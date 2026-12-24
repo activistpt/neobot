@@ -29,9 +29,9 @@
       "username": "Superbock4ever",
       "first_name": "ɐ𝖚ʇ𝖔𝖚ı𝖔 ɯɐ𝖚𝖓ǝ𝖑",
       "last_name": "📵",
-      "message_count": 33,
+      "message_count": 34,
       "command_counts": {},
-      "last_seen": "2026-12-23T08:35:10"
+      "last_seen": "2026-12-24T09:45:46"
     },
     "1070151795": {
       "username": "Paulosilva1981",
@@ -174,9 +174,9 @@
       "username": "Frankestein74",
       "first_name": "Frankestein74",
       "last_name": "74",
-      "message_count": 7,
+      "message_count": 8,
       "command_counts": {},
-      "last_seen": "2026-12-21T09:30:22"
+      "last_seen": "2026-12-24T09:55:17"
     },
     "7899018355": {
       "username": "Jobianc",
@@ -206,19 +206,19 @@
       "username": "Cruzalbertino57",
       "first_name": "Albertino",
       "last_name": "Cruz",
-      "message_count": 21,
+      "message_count": 22,
       "command_counts": {},
-      "last_seen": "2026-12-23T05:44:06"
+      "last_seen": "2026-12-24T09:57:08"
     },
     "7549968194": {
       "username": "CR1963",
       "first_name": "@CR1963",
       "last_name": "CR",
-      "message_count": 12,
+      "message_count": 13,
       "command_counts": {
         "/player_api": 2
       },
-      "last_seen": "2026-12-20T10:15:27"
+      "last_seen": "2026-12-24T09:45:49"
     },
     "936842371": {
       "username": "bsa1203",
@@ -759,6 +759,14 @@
         "/webcams": 3
       },
       "last_seen": "2026-12-23T12:15:31"
+    },
+    "1559891228": {
+      "username": "joaopro17",
+      "first_name": "João",
+      "last_name": "Oliveira",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-24T09:54:18"
     }
   },
   "last_boot": "2026-12-24T07:07:58"
