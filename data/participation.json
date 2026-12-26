@@ -71,13 +71,13 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 830,
+      "message_count": 831,
       "command_counts": {
         "/stats": 15,
         "/checker": 1,
         "/webcams": 1
       },
-      "last_seen": "2026-12-26T21:25:32"
+      "last_seen": "2026-12-26T23:22:03"
     },
     "752172344": {
       "username": "zeantoni",
@@ -99,9 +99,9 @@
       "username": "Ruialvim06",
       "first_name": "Rui",
       "last_name": "Alvim",
-      "message_count": 42,
+      "message_count": 43,
       "command_counts": {},
-      "last_seen": "2026-12-25T13:06:24"
+      "last_seen": "2026-12-26T23:12:01"
     },
     "7813950744": {
       "username": "esc4you",
@@ -190,9 +190,11 @@
       "username": "MICASATEMMEL",
       "first_name": "꧁ MI ᄃΛƧΛ 2026 ꧂",
       "last_name": "",
-      "message_count": 12,
-      "command_counts": {},
-      "last_seen": "2026-12-24T09:29:36"
+      "message_count": 14,
+      "command_counts": {
+        "/player_api": 1
+      },
+      "last_seen": "2026-12-26T23:12:55"
     },
     "986585511": {
       "username": "SamucaPikachuEntrete",
@@ -836,9 +838,9 @@
       "username": "Rmtecnologic",
       "first_name": "RMT TECNOLOGIC",
       "last_name": "",
-      "message_count": 3,
+      "message_count": 5,
       "command_counts": {},
-      "last_seen": "2026-12-26T23:01:52"
+      "last_seen": "2026-12-26T23:22:58"
     },
     "5010490700": {
       "username": "NOMAK_PT",
