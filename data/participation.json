@@ -190,11 +190,11 @@
       "username": "MICASATEMMEL",
       "first_name": "꧁ MI ᄃΛƧΛ 2026 ꧂",
       "last_name": "",
-      "message_count": 14,
+      "message_count": 16,
       "command_counts": {
-        "/player_api": 1
+        "/player_api": 3
       },
-      "last_seen": "2026-12-26T23:12:55"
+      "last_seen": "2026-12-26T23:24:22"
     },
     "986585511": {
       "username": "SamucaPikachuEntrete",
@@ -732,9 +732,11 @@
       "username": "dinovieira588",
       "first_name": "@dinovieira588",
       "last_name": "Vieira",
-      "message_count": 2,
-      "command_counts": {},
-      "last_seen": "2026-12-24T10:34:31"
+      "message_count": 3,
+      "command_counts": {
+        "/player_api": 1
+      },
+      "last_seen": "2026-12-26T23:24:12"
     },
     "752649976": {
       "username": "By_black_eagle",
@@ -849,6 +851,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-26T22:56:12"
+    },
+    "8069982349": {
+      "username": "Marcioteodor",
+      "first_name": "Marcio",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-26T23:30:10"
     }
   },
   "last_boot": "2026-12-26T22:30:20"
