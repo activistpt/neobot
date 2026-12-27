@@ -139,9 +139,9 @@
       "username": "GoKuTen10",
       "first_name": "GoKu",
       "last_name": "Ten",
-      "message_count": 24,
+      "message_count": 25,
       "command_counts": {},
-      "last_seen": "2026-12-27T16:00:46"
+      "last_seen": "2026-12-27T16:23:18"
     },
     "8521989604": {
       "username": "Anonymous_Green_Hat",
@@ -897,6 +897,30 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-27T15:37:34"
+    },
+    "8945891636": {
+      "username": "",
+      "first_name": "Felipe",
+      "last_name": "Silva",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T16:17:12"
+    },
+    "8348265367": {
+      "username": "JacobVance",
+      "first_name": "JacobVance",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T16:17:14"
+    },
+    "7705298822": {
+      "username": "hyperplaypt",
+      "first_name": "HyperPlay",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T16:17:15"
     }
   },
   "last_boot": "2026-12-27T13:41:20"
