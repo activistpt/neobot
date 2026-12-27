@@ -63,9 +63,9 @@
       "username": "Jorgesabrosa",
       "first_name": "Paulo Jorge Rocha Sabrosa",
       "last_name": "Sabrosa",
-      "message_count": 63,
+      "message_count": 64,
       "command_counts": {},
-      "last_seen": "2026-12-27T14:37:10"
+      "last_seen": "2026-12-27T21:32:05"
     },
     "889219283": {
       "username": "ptlegion",
@@ -202,9 +202,9 @@
       "username": "SamucaPikachuEntrete",
       "first_name": "Dias",
       "last_name": "11",
-      "message_count": 21,
+      "message_count": 22,
       "command_counts": {},
-      "last_seen": "2026-12-21T12:26:29"
+      "last_seen": "2026-12-27T21:30:13"
     },
     "5004731204": {
       "username": "Cruzalbertino57",
@@ -844,11 +844,11 @@
       "username": "Rmtecnologic",
       "first_name": "RMT TECNOLOGIC",
       "last_name": "",
-      "message_count": 15,
+      "message_count": 16,
       "command_counts": {
         "/sides": 1
       },
-      "last_seen": "2026-12-27T20:41:55"
+      "last_seen": "2026-12-27T21:20:39"
     },
     "5010490700": {
       "username": "NOMAK_PT",
@@ -1025,6 +1025,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-27T20:29:40"
+    },
+    "1652035569": {
+      "username": "j2mf4",
+      "first_name": "𝗝𝗼ã𝗼 𝗠𝗶𝗴𝘂𝗲𝗹",
+      "last_name": "@𝙟𝟮𝙢𝙛𝟰 👀",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T21:27:01"
     }
   },
   "last_boot": "2026-12-27T19:17:36"
