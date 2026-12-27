@@ -71,13 +71,13 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 862,
+      "message_count": 863,
       "command_counts": {
         "/stats": 15,
         "/checker": 1,
         "/webcams": 1
       },
-      "last_seen": "2026-12-27T18:49:12"
+      "last_seen": "2026-12-27T19:32:07"
     },
     "752172344": {
       "username": "zeantoni",
@@ -612,9 +612,9 @@
       "username": "alfredomcqueen",
       "first_name": "Alfredo",
       "last_name": "McQueen",
-      "message_count": 1,
+      "message_count": 2,
       "command_counts": {},
-      "last_seen": "2026-12-14T19:12:05"
+      "last_seen": "2026-12-27T19:17:37"
     },
     "529918461": {
       "username": "veggeta",
@@ -977,6 +977,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-27T18:34:28"
+    },
+    "8655743350": {
+      "username": "calado1989",
+      "first_name": "Invisivel",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T19:17:37"
     }
   },
   "last_boot": "2026-12-27T19:17:36"
