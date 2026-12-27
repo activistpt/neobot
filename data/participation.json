@@ -155,12 +155,12 @@
       "username": "Isa_M_a_r",
       "first_name": "IsaMar",
       "last_name": "",
-      "message_count": 256,
+      "message_count": 257,
       "command_counts": {
         "/checker": 4,
         "/storage/emulated/0/android/data/org.telegram.plus/files/telegram/telegram": 1
       },
-      "last_seen": "2026-12-27T17:27:29"
+      "last_seen": "2026-12-27T18:18:05"
     },
     "8075662287": {
       "username": "Emejey",
@@ -953,6 +953,22 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-27T17:55:42"
+    },
+    "8512107215": {
+      "username": "DAVID_JAXSON",
+      "first_name": "𝐃𝐀𝐕𝐈𝐃 𝐜𝐱𝐱𝐱{}::::::::::::::::::::::>",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T18:13:53"
+    },
+    "1201551522": {
+      "username": "Jose3112",
+      "first_name": "José Carvalho",
+      "last_name": "",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-27T18:22:55"
     }
   },
   "last_boot": "2026-12-27T13:41:20"
