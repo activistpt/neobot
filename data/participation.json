@@ -197,9 +197,9 @@
       "username": "Cruzalbertino57",
       "first_name": "Albertino",
       "last_name": "Cruz",
-      "message_count": 0,
+      "message_count": 1,
       "command_counts": {},
-      "last_seen": "2026-12-27T10:27:14"
+      "last_seen": "2026-12-28T07:59:42"
     },
     "7549968194": {
       "username": "CR1963",
@@ -237,9 +237,9 @@
       "username": "NameVF",
       "first_name": "VF",
       "last_name": "",
-      "message_count": 0,
+      "message_count": 1,
       "command_counts": {},
-      "last_seen": "2026-12-25T07:46:44"
+      "last_seen": "2026-12-28T08:01:31"
     },
     "1228106922": {
       "username": "zambaseek",
@@ -1056,6 +1056,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-28T06:51:02"
+    },
+    "8930596326": {
+      "username": "Seba10_Mendo",
+      "first_name": "Sebastián",
+      "last_name": "Mendoza",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2026-12-28T07:58:18"
     }
   },
   "last_boot": "2026-12-28T07:07:58"
