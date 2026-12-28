@@ -37,9 +37,9 @@
       "username": "Paulosilva1981",
       "first_name": "Paulo",
       "last_name": "Silva",
-      "message_count": 0,
+      "message_count": 1,
       "command_counts": {},
-      "last_seen": "2026-12-25T11:31:16"
+      "last_seen": "2026-12-28T12:08:13"
     },
     "8202246761": {
       "username": "pingalim",
@@ -1064,6 +1064,14 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2026-12-28T07:58:18"
+    },
+    "808646815": {
+      "username": "bertavg",
+      "first_name": "Berta",
+      "last_name": "Verganista",
+      "message_count": 2,
+      "command_counts": {},
+      "last_seen": "2026-12-28T12:11:36"
     }
   },
   "last_boot": "2026-12-28T07:07:58"
