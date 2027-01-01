@@ -69,11 +69,11 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 54,
+      "message_count": 55,
       "command_counts": {
         "/stats": 1
       },
-      "last_seen": "2027-01-01T22:35:39"
+      "last_seen": "2027-01-01T23:19:21"
     },
     "752172344": {
       "username": "zeantoni",
@@ -1162,6 +1162,22 @@
       "message_count": 1,
       "command_counts": {},
       "last_seen": "2027-01-01T19:21:07"
+    },
+    "9135611530": {
+      "username": "JeffersOn23x",
+      "first_name": "JeffersOn",
+      "last_name": "X23",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2027-01-01T23:19:43"
+    },
+    "8746835429": {
+      "username": "CptRoby",
+      "first_name": "Capitão",
+      "last_name": "Roby",
+      "message_count": 1,
+      "command_counts": {},
+      "last_seen": "2027-01-01T23:19:44"
     }
   },
   "last_boot": "2027-01-01T20:45:43"
