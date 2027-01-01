@@ -69,9 +69,11 @@
       "username": "ptlegion",
       "first_name": "Ø̴Ʉ̴Ŧ̴Ş̴ł̴Đ̴Ɇ̴Ɍ̴",
       "last_name": "",
-      "message_count": 41,
-      "command_counts": {},
-      "last_seen": "2027-01-01T21:02:30"
+      "message_count": 44,
+      "command_counts": {
+        "/stats": 1
+      },
+      "last_seen": "2027-01-01T21:27:01"
     },
     "752172344": {
       "username": "zeantoni",
@@ -133,9 +135,9 @@
       "username": "GoKuTen10",
       "first_name": "GoKu",
       "last_name": "Ten",
-      "message_count": 6,
+      "message_count": 7,
       "command_counts": {},
-      "last_seen": "2027-01-01T18:59:29"
+      "last_seen": "2027-01-01T21:23:26"
     },
     "8521989604": {
       "username": "Anonymous_Green_Hat",
